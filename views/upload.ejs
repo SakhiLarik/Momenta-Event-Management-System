@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>File Upload</title>
+  <style>
+      body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.flash-messages {
+    margin-top: 20px;
+}
+
+.flash-message {
+    background-color: #dff0d8;
+    color: #3c763d;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px auto;
+    width: 300px;
+}
+  </style>
+</head>
+<body>
+  <h1>File Upload</h1>
+  <form action="/upload" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Upload</button>
+  </form>
+    
+  <% if (messages.length > 0) { %>
+    <div class="flash-messages">
+        <% messages.forEach(message => { %>
+        <div class="flash-message">
+            <%= message %>
+        </div>
+        <% }); %>
+    </div>
+    <% } %>
+</body>
+</html>

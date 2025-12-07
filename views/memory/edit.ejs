@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      form {
+        text-align: left;
+      }
+      .title-control{
+        text-transform: uppercase;
+      }
+
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border">
+      <div class="container">
+        <a href="/" class="navbar-brand">
+          <h3 class="text-secondary">Momenta</h3>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#NavContent"
+          aria-controls="NavContent"
+          aria-expanded="false"
+          aria-label="Togle Nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="NavContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a href="/" class="nav-link" aria-current="page">Home</a>
+            </li>
+            <li class="nav-item text-secondary">
+              <a
+                href="/memories"
+                class="nav-link text-secondary"
+                aria-current="page"
+                >My Memories</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="/logout" class="nav-link">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="breadcrub my-5" style="text-decoration: none">
+        <span class="text-secondary">
+          <a class="text-secondary" style="text-decoration: none" href="/">
+            Home</a
+          >
+        </span>
+        <span class="seperator text-secondary">/ Memory </span> / Update
+      </div>
+      <div class="row">
+        <div class="form mb-5 mt-3 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+          <center>
+            <form
+              action="/memory/edit/<%= memory._id %>"
+              method="post"
+              class="form shadow-lg border p-5 rounded"
+              enctype="multipart/form-data"
+            >
+              <h3 class="text-primary">Update Memory!</h3>
+              <p class="text-dark">Treasure Your Moments, Eventify Your Life</p>
+              <div class="form-group my-4">
+                <label for="title" class="form-label">Memory Title </label>
+                <input
+                  type="text"
+                  name="title"
+                  id="title"
+                  class="form-control title-control"
+                  value="<%= memory.title %>"
+                  autofocus
+                  placeholder="Give it a title or heading"
+                  required
+                />
+              </div>
+              <div class="form-group my-4">
+                <label for="description" class="form-label">Description </label>
+                <textarea
+                  name="description"
+                  id="description"
+                  class="form-control"
+                  placeholder="Please describe about your memory"
+                  rows="4"
+                  maxlength="250"
+                  oninput="document.querySelector('.countChars').innerText = this.value.length;"
+                ><%= memory.description %></textarea>
+                <p>
+                  <span class="countChars text-secondary"> 0 </span> / <span class="text-secondary">250</span>
+                </p>
+              </div>
+              <div class="form-group my-4">
+                <label for="thumbnail" class="form-label"
+                  >Select New Thumbnail</label
+                >
+                <input
+                  accept=".jpg,.jpeg,.png"
+                  type="file"
+                  name="file"
+                  id="thumbnail"
+                  class="form-control-file form-control"
+                />
+              </div>
+              <div class="form-check my-4">
+                <input type="checkbox" class="form-check-input" id="public_memory" <%= memory.public == 1 ? 'checked': '' %> value="1" name="public" />
+                <label for="public_memory" class="form-label form-check-label">Public Memory</label>
+                <p>
+                  <small class="text-primary"><b>Note:</b> <br />
+                    1. If you don't update any field, previous field would be untouched<br />
+                    2. Public memories and memory files are visible to every user.
+                  </small>
+                </p>
+              </div>
+              <div class="form-group">
+                <input
+                  type="submit"
+                  name="submit"
+                  id="submit"
+                  class="btn btn-secondary px-5"
+                  value="Update"
+                />
+              </div>
+            </form>
+          </center>
+        </div>
+      </div>
+    </div>
+    <div class="footer text-center bg-light border p-0 mt-5 mb-0 w-100">
+      <p class="pt-3">
+        <%= new Date().getFullYear(); %>
+        <span class="text-secondary">Momenta</span>. All rights reserved. The
+        content on this site is for informational purposes only.
+      </p>
+    </div>
+  </body>
+</html>

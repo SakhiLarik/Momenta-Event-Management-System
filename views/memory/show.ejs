@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Momenta - Save. Share. Relive</title>
+    <link rel="stylesheet" href="/css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="/js/bootstrap.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/icofont/icofont.css" />
+    <style>
+      .footer {
+        margin-top: 50vh;
+      }
+      .modal {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        position: absolute;
+        background-color: rgba(0, 0, 0, 0.25);
+      }
+      .view_modal img{
+        position: relative;
+        z-index: 10;
+      }
+      .view_modal.view_file_modal{
+        position: fixed;
+        left: 50%;
+        top: 0%;
+        transform: translate(-50%,-50%);
+        transition: all 0.3s ease-in-out;
+        opacity: 0;
+        visibility: hidden;
+      }
+      .file_actions{
+        background-color: rgba(0,0,0, 0.25);
+        padding: 10px;
+        margin-top: 0px;
+        visibility: hidden;
+        opacity: 0;
+        text-align: center;
+        position: inherit;
+        
+        border-radius: 0;
+        border: 2px solid #fff;
+        transition:all 0.6s ease-in-out;
+        box-shadow: 0 0 10px #fff;
+      }
+      .modal-data {
+        position: inherit;
+        width: 75%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .file-list div {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+      .file-list div:hover {
+        background: rgb(255, 0, 34);
+        transition: all 0.3s ease;
+      }
+      .file-list img {
+        border-radius: 5px;
+        width: 100%;
+        height: 100%;
+      }
+      .memoryCardContainer{
+        transition: all 0.3s ease-in-out;
+      }
+      .memoryCardContainer:hover {
+        transition: all 0.3s ease-in-out;
+        transform: scale(1.08);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border">
+      <div class="container">
+        <a href="/" class="navbar-brand">
+          <h3 class="text-secondary">Momenta</h3>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#NavContent"
+          aria-controls="NavContent"
+          aria-expanded="false"
+          aria-label="Togle Nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="NavContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a href="/" class="nav-link" aria-current="page">Home</a>
+            </li>
+            <%
+            if(login){
+              %>
+              <li class="nav-item text-secondary">
+                <a href="/memories" class="nav-link text-secondary">My Memories</a>
+              </li>
+              <li class="nav-item ">
+                <a href="/logout" class="nav-link ">Logout</a>
+              </li>
+              <%
+            }else{
+              %>
+              <li class="nav-item">
+                <a href="/login" class="nav-link">Login</a>
+              </li>
+              <li class="nav-item">
+                <a href="/register" class="nav-link">Register</a>
+              </li>
+              <%
+            }%>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="breadcrub my-5">
+        <span class="text-primary">
+          <a class="text-secondary" href="/"> Home </a>
+        </span>
+        <span class="text-secondary">/</span>
+        <span class="text-secondary"
+          ><a class="text-secondary" href="/memories"> Memory </a>
+        </span>
+        <span class="text-secondary">/</span>
+        <span class="text-primary"><%= memory._id %></span>
+      </div>
+      <div class="memory-container container">
+        <h1 class="text-secondary"><%= memory.title %></h1>
+        <p class="text-primary w-50 p-3"><%= memory.description %></p>
+        <div class="row images">
+          <hr />
+          <% if(files.length > 0){ files.forEach((getFile)=>{ %>
+          <div class="col-md-4 memoryCardContainer col-lg-4 col-xl-4 col-xxl-4 col-sm-12" onclick="openMemoryFileModal(this,'<%= getFile.file %> ','<%= getFile._id %> ','<%= getFile.caption %> ')" style="cursor: pointer;">
+            <div class="m-2 text-center my-4 shadow shadow-sm">
+              <div class="">
+                <img
+                  src="/<%= getFile.file %>"
+                  alt="<%= getFile.caption %>"
+                  class="img w-100 border memoryFile"
+                />
+              </div>
+              <div class="text-dark p-2 bg-light border">
+                <h6 class=" "><%= getFile.caption%></h6>
+              </div>
+            </div>
+          </div>
+          <% }) }else{ %>
+          <p class="text-primary" style="font-size: 20px">
+            This memory does not contain any files
+          </p>
+          <% } %>
+        </div>
+
+        <% if(login){%>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+          <h1
+            class="m-0 p-0 me-md-2 action my-5 text-right p-0 position-fixed z-1 sticky-xxl-bottom"
+          >
+            <a
+              href="#"
+              class="text-dark p-0 m-0"
+              style="text-decoration: none"
+              onclick="document.querySelector('.upload_files_modal').style.display = 'block';"
+            >
+              <i
+                class="icofont-duotone bg-primary text-white rounded rounded-circle shadow-lg border p-0 m-0 icofont-plus-circle"
+                style="font-size: 50px !important"
+              ></i>
+            </a>
+          </h1>
+        </div>
+      </div>
+    </div>
+    <div class="modal upload_files_modal" id="upload_files">
+      <div class="modal-data bg-white p-5 rounded shadow shadow-lg">
+        <div class="modal-header justify-content-between d-flex">
+          <h2 class="text-primary">Upload Files</h2>
+          <h1
+            onclick="document.querySelector('.upload_files_modal').style.display = 'none';"
+            style="cursor: pointer"
+          >
+            <i class="icofont text-secondary">&times;</i>
+          </h1>
+        </div>
+        <div class="modal-body">
+          <form
+            action="/memory/uploadFiles"
+            method="POST"
+            class=""
+            enctype="multipart/form-data"
+          >
+            <input
+              type="hidden"
+              name="memory"
+              id="memory"
+              value="<%= memory._id %>"
+            />
+            <div class="form-group">
+              <label for="memoryFiles" class="my-3">Select Files</label>
+              <input
+                type="file"
+                name="files"
+                id="memoryFiles"
+                accept=".jpg,.jpeg,.png"
+                multiple
+                class="form-control-file form-control"
+                required
+                min="1"
+                minlength="1"
+              />
+            </div>
+            <div class="form-group my-3">
+              <input type="submit" class="btn btn-secondary" value="Upload" />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <div class="file-list row"></div>
+        </div>
+      </div>
+    </div>
+    <%}%>
+    <div class="view_modal w-75 view_file_modal" id="view_file_modal" >
+      <div class="modal-data bg-white  rounded shadow shadow-lg">
+        <div class="modal-heading modal-header d-flex justify-content-between py-2 px-3">
+          <h4 class=" setCaptionHere"></h4>
+          <h1  style="cursor: pointer;" onclick="document.querySelector('.view_file_modal').style.visibility = 'hidden';document.querySelector('.view_file_modal').style.opacity= 0; document.querySelector('.view_file_modal').style.top = 0+'%';" class="text-secondary ">&times;</h1>
+        </div>
+        <div class="modal-body px-3" onmouseleave="document.querySelector('.file_actions').style.marginTop = '0px';document.querySelector('.file_actions').style.opacity =0; document.querySelector('.file_actions').style.visibility= 'hidden';" onmouseover="document.querySelector('.file_actions').style.marginTop = '-100px';document.querySelector('.file_actions').style.opacity =1; document.querySelector('.file_actions').style.visibility= 'visible';">
+          <div class="card p-0 m-0">
+            <div class="card-body text-center p-0 m-0">
+                <img src="" alt="Image" class="rounded-0 border-dark border setImageHere position-relative" style="height: 600px;">
+            </div>
+          </div>
+          <div class="actions border-white w-100 btn-group file_actions" style="z-index: 1000;">
+            <a href="#" class="rounded-0 download btn btn-secondary setDownloadLink" download="">
+              <i>Download</i>
+            </a>
+            
+            <%
+            if(login && LoggedUser._id == memory.userID ){
+              %>
+              <form action="/memory/delete_file/file_id" class="setDeleteLink" method="POST">
+                <input type="hidden" name="memory" id="memoryID" value="<%= memory._id %>">
+                <button type="submit" class="rounded-0 delete btn btn-danger">
+                  <i>Delete</i>
+                </button>
+              </form>
+              <%
+            }
+            %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="footer text-center bg-light border w-100">
+      <p class="pt-3">
+        <%= new Date().getFullYear(); %>
+        <span class="text-secondary">Momenta</span>. All rights reserved. The
+        content on this site is for informational purposes only.
+      </p>
+    </div>
+    <script>
+      let inputElement = document.querySelector("#memoryFiles");
+      inputElement.addEventListener("change", (e) => {
+        let files = e.target.files;
+        let fileList = document.querySelector(".file-list");
+        fileList.innerHTML = "";
+        for (let i = 0; i < files.length; i++) {
+          let classes = [
+            "p-1",
+            "m-2",
+            "col-md-2",
+            "col-lg-2",
+            "col-xl-2",
+            "col-xxl-2",
+            "cols-sm-12",
+            "rounded",
+            "shadow"
+          ];
+          let file = files[i];
+          let div = document.createElement("div");
+          for (let i=0; i<classes.length; i++){
+            div.classList.add(classes[i]);
+          }
+          let filePreview = document.createElement("img");
+          filePreview.classList.add('img')
+          filePreview.classList.add('img-fluid')
+          filePreview.src = URL.createObjectURL(file);
+          div.appendChild(filePreview)
+          div.addEventListener("click", () => {
+            div.style.display = "none";
+            removeFile(file);
+          });
+          fileList.appendChild(div);
+        }
+      });
+      function removeFile(file) {
+        const files = inputElement.files;
+        const dataTransfer = new DataTransfer();
+        for (let i = 0; i < files.length; i++) {
+          if (files[i] !== file) {
+            dataTransfer.items.add(files[i]);
+          }
+        }
+        inputElement.files = dataTransfer.files;
+      }
+      function openMemoryFileModal(component, file, file_id, caption){
+        
+        let modal = document.querySelector('.view_file_modal');
+        modal.style.visibility = 'visible';
+        modal.style.opacity= 1;
+        modal.style.top = 50+'%'; 
+        let img = component.querySelector('img');
+        document.querySelector('img.setImageHere').src = img.src;
+        document.querySelector('.setCaptionHere').innerHTML = caption;
+        let downloadLink = document.querySelector('.setDownloadLink');
+        downloadLink.download = caption+".png";
+        downloadLink.href = img.src;
+        let deleteLink = document.querySelector('.setDeleteLink');
+        deleteLink.action = '/memory/delete_file/'+file_id;
+        }
+    </script>
+  </body>
+</html>

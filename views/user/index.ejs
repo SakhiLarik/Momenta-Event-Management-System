@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Momenta - Save. Share. Relive</title>
+    <link rel="stylesheet" href="/css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="/js/bootstrap.js"></script>
+    <link rel="stylesheet" href="/icofont/icofont.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border">
+      <div class="container">
+        <a href="/" class="navbar-brand">
+          <h3 class="text-secondary">Momenta</h3>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#NavContent"
+          aria-controls="NavContent"
+          aria-expanded="false"
+          aria-label="Toggle Nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="NavContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a
+                href="/"
+                class="nav-link <% if (!login) {%>text-secondary<%}%>"
+                aria-current="page"
+                >Home</a
+              >
+            </li>
+            <% if(login){ %>
+
+            <li class="nav-item text-secondary">
+              <a
+                href="/memories"
+                class="nav-link text-secondary"
+                aria-current="page"
+                >My Memories</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="/logout" class="nav-link">Logout</a>
+            </li>
+            <% }else{ %>
+            <li class="nav-item">
+              <a href="/login" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item">
+              <a href="/register" class="nav-link">Register</a>
+            </li>
+            <% } %>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="breadcrub my-5">
+        <span class="link text-secondary">Home / Memories / User </span>
+        <span class="seperator"> / <%= userID %></span>
+      </div>
+      <div class="row">
+        <h1 class="events text-primary">
+          From
+          <span class="text-secondary">
+            <% if(login){ %> <%= uploadUser[0].name == LoggedUser.name ? "You":
+            uploadUser[0].name ; %> <%}else{ %> <%= uploadUser[0].name %><% } %>
+          </span>
+        </h1>
+        <% let total = memories.length; %>
+
+        <p>
+          Total Public Memories
+          <span class="text-secondary" style="font-size: x-large"
+            >(<%= total %>)</span
+          >
+        </p>
+        <div class="content mb-5">
+          <div class="row">
+            <% memories.forEach(function(memory){ %>
+            <div class="col-md-4 col-lg-3 col-xl-4 col-xxl-4 col-sm-12 my-3">
+              <div class="card rounded m-2 shadow">
+                <img
+                  src="/<%= memory.thumbnail %>"
+                  class="w-100 rounded rounded-bottom-0 shadow-sm"
+                  alt="<%= memory.title %>"
+                  height="250px"
+                />
+                <% if(login && LoggedUser._id == memory.userID._id) { %>
+                <div class="btn-group rounded-0">
+                  <a
+                    href="/memory/edit/<%= memory._id %>"
+                    class="btn rounded-0 btn-light border px-3"
+                    >Edit</a
+                  >
+                  <form
+                    action="/memory/delete/<%= memory._id %>"
+                    method="POST"
+                    onsubmit="return confirm('Do you want to delete <%= memory.title %> ')"
+                  >
+                    <button
+                      type="submit"
+                      class="btn border rounded-0 btn-danger px-3"
+                    >
+                      Delete
+                    </button>
+                  </form>
+                </div>
+                <% } %>
+                <div class="title px-3 mt-3">
+                  <h3 class="text-primary"><%= memory.title %></h3>
+                  <div class="text-secondary link">
+                    <a
+                      class="text-secondary text-decoration-none"
+                      href="/memories/user/<%= memory.userID._id %>"
+                      ><%= memory.userID.name %></a
+                    >
+                  </div>
+                  <p class="text-dark p-2"><%= memory.description %></p>
+                </div>
+                <div class="cards-footer px-3 pb-4">
+                  <a
+                    href="/memory/show/<%= memory._id %>"
+                    class="btn btn-secondary px-3"
+                    >View Memory</a
+                  >
+                </div>
+              </div>
+            </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+      <% if(login){ %>
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <h1
+          class="m-0 p-0 me-md-2 action my-5 text-right p-0 position-fixed z-1 sticky-xxl-bottom"
+        >
+          <a
+            href="/memory/create"
+            class="text-dark p-0 m-0"
+            style="text-decoration: none"
+          >
+            <i
+              class="icofont-duotone bg-primary text-white rounded rounded-circle shadow-lg border p-0 m-0 icofont-plus-circle"
+              style="font-size: 50px !important"
+            ></i>
+          </a>
+        </h1>
+      </div>
+      <%}%>
+    </div>
+    <% if (messages.length > 0) { %>
+    <div class="flash-messages">
+      <% messages.forEach(message => { %>
+      <div class="flash-message"><%= message %></div>
+      <% }); %>
+    </div>
+    <% } %>
+    <div class="footer text-center bg-light border p-0 mt-5 mb-0 w-100">
+      <p class="pt-3">
+        <%= new Date().getFullYear(); %>
+        <span class="text-secondary">Momenta</span>. All rights reserved. The
+        content on this site is for informational purposes only.
+      </p>
+    </div>
+  </body>
+</html>
